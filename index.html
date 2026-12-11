@@ -775,7 +775,7 @@ $("upload").addEventListener("change", e => {
 });
 
 function addItem(o){
-  const it = Object.assign({id:"i" + (++uid), qty:1, scale:S.face/S.cut, ox:0, oy:0, rot:0, bg:"#ffffff"}, o);
+  const it = Object.assign({id:"i" + (++uid), qty:1, scale:0.7, ox:0, oy:0, rot:0, bg:"#ffffff"}, o);
   S.items.push(it); S.cur = it.id;
   want(it.src).then(refreshAll).catch(err => alert(err.message + "\nCheck your connection and try adding it again."));
   refreshAll();
