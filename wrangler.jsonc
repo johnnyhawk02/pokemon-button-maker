@@ -1,0 +1,7 @@
+{
+  "name": "pokemon-button-maker",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "buttons.johnnyhawk.org", "custom_domain": true }]
+}
