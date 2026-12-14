@@ -11,7 +11,7 @@ A single-page web app for making printable A4 PDFs of circular Pokémon button i
 - Works on iPad: drag to move, pinch to zoom, twist with two fingers to rotate.
 - **Share design link** puts the whole design in a link (no server needed). Whoever opens it gets the same buttons, ready to tweak and print. Uploaded images can't go in a link.
 - **Send PDF** opens the share sheet (AirDrop, Messages, Mail) with the finished PDF.
-- Exports A4 PDFs at 300 dpi with grey cut lines, packed as tightly as possible (6 / 15 / 24 per sheet).
+- Exports A4 PDFs at 300 dpi with grey cut lines, packed as tightly as the printable area allows (6 / 13 / 20 per sheet with the default 10 mm margin).
 
 ## Sizes
 The 7 / 4.5 / 3.5 cm sizes are the visible **button face**. Each paper disc is cut larger (84 / 55 / 46 mm) so the image wraps round the edge and covers slightly-off placement in the press. The artwork also runs 1 mm past the cut line as bleed. You can change the cut diameter in Print settings to suit your machine. **Print at 100% / Actual size.**
