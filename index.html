@@ -598,9 +598,12 @@ const store = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 let S = Object.assign({
-  source:"hybrid", size:"70", cut:84, face:70, bleed:1, gap:2, margin:5, cutLines:true, faceLines:false,
+  source:"hybrid", size:"70", cut:84, face:70, bleed:1, gap:2, margin:10, cutLines:true, faceLines:false,
   items:[], cur:null
 }, store.get("pbm-state-v2", {}));
+// The old 5 mm default let printers clip the top and bottom rows; move anyone still on it to 10 mm.
+const OLD_MARGIN = 5, MARGIN = 10;
+if(S.margin === OLD_MARGIN) S.margin = MARGIN;
 let uid = Date.now();
 const save = () => store.set("pbm-state-v2", S);
 
@@ -694,7 +697,9 @@ function drawImg(ctx, item, img, cx, cy, D){
 
 /* ---------- layout ---------- */
 function layout(){
-  const D = S.cut, g = S.gap, m = S.margin, p = D + g;
+  // D is the printed disc (cut + bleed), so the margin keeps all artwork clear of the
+  // strip round the paper edge that printers can't reach; p spaces the cut lines S.gap apart.
+  const D = S.cut + 2*S.bleed, m = S.margin, p = S.cut + S.gap;
   const W = A4.w - 2*m, H = A4.h - 2*m;
   if(D > W || D > H) return [];
   const cands = [];
@@ -983,7 +988,7 @@ async function buildPdf(){
       });
       pdf.setLineDashPattern([], 0);
       pdf.setFontSize(6); pdf.setTextColor(140);
-      pdf.text(`Cut ${S.cut} mm · face ${S.face} mm · print at 100% (Actual size) · page ${p+1}/${pages}`, A4.w/2, A4.h - 1.8, {align:"center"});
+      pdf.text(`Cut ${S.cut} mm · face ${S.face} mm · print at 100% (Actual size) · page ${p+1}/${pages}`, A4.w/2, A4.h - Math.max(1.8, S.margin - 3.5), {align:"center"});
     }
     return pdf;
 }
@@ -1052,6 +1057,7 @@ async function loadFromHash(){
     const n = d.items.reduce((a, i) => a + i.qty, 0);
     const replace = !S.items.length || confirm(`Open the shared design (${d.items.length} Pokémon, ${n} buttons at ${d.face/10} cm)?\n\nOK replaces your current buttons. Cancel adds them to your list.`);
     for(const k of ["size","cut","face","bleed","gap","margin","cutLines","faceLines"]) if(k in d) S[k] = d[k];
+    if(S.margin === OLD_MARGIN) S.margin = MARGIN;
     const items = d.items.map(i => Object.assign(i, {id:"i" + (++uid)}));
     S.items = replace ? items : S.items.concat(items);
     S.cur = items[0]?.id ?? S.cur;
